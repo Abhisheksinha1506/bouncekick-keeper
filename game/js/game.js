@@ -2,13 +2,7 @@
 (function () {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  function fit() {
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  fit(); addEventListener('resize', fit);
+  canvas.width = RENDER.VW; canvas.height = RENDER.VH;
   const s = SIM.create();
   const keys = {}; let last = 0;
   addEventListener('keydown', e => {
@@ -31,7 +25,7 @@
         jump: keys['w'] || keys['arrowup'] || keys[' '], kick: keys['j'] || keys['x'] || keys['k'],
       }, dt);
     }
-    RENDER.draw(ctx, s, canvas.clientWidth, canvas.clientHeight);
+    RENDER.draw(ctx, s);
   }
   requestAnimationFrame(frame);
 })();
