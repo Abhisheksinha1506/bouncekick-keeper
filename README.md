@@ -8,8 +8,29 @@ Run, jump and kick a very bouncy ball past the keeper in a small physics sport.
 
 **Play it:** https://bouncekick-keeper.vercel.app
 
-
 ![bouncekick-keeper Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["render.js, fx.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["seg, pent, keycap, hint"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["React"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 - **bouncy ball physics** — gravity, ground bounce with energy
