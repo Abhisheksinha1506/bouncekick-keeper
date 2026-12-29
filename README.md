@@ -8,6 +8,9 @@ Run, jump and kick a very bouncy ball past the keeper in a small physics sport.
 
 **Play it:** https://bouncekick-keeper.vercel.app
 
+
+![bouncekick-keeper Architecture](docs/architecture.svg)
+
 ## Features
 - **bouncy ball physics** — gravity, ground bounce with energy
   loss, rolling friction, spin that curves bounces, and a speed cap.
